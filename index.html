@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="ku" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Y7 LAB TITANIUM // Speed, 100-File &amp; ZIP Lab</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #050507;
+      --bg-card: #0c0d12;
+      --bg-card-2: #14161f;
+      --bg-card-3: #1b1e2c;
+      --border: rgba(255, 209, 102, 0.18);
+      --gold: #ffd166;
+      --gold-bright: #ffe699;
+      --gold-dim: rgba(255, 209, 102, 0.13);
+      --cyan: #00e5ff;
+      --success: #00f5a0;
+      --danger: #ff4d6d;
+      --text: #f7f4eb;
+      --muted: #9b9584;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(255, 209, 102, 0.16), transparent 44%),
+        radial-gradient(circle at 10% 90%, rgba(0, 229, 255, 0.11), transparent 45%),
+        var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .gold-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 209, 102, 0.15);
+      border-top-color: var(--gold);
+      border-right-color: var(--cyan);
+      animation: spin 0.72s linear infinite;
+      margin-bottom: 14px;
+    }
+
+    .loader-text {
+      color: var(--gold);
+      font-weight: 900;
+      letter-spacing: 3px;
+      font-size: 0.95rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 14px 80px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.17), rgba(20, 22, 31, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      font-weight: 800;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-dark {
+      flex: 1 1 250px;
+      background: var(--bg-card-2);
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      color: var(--text);
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-dark:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.15);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e0a82e);
+      color: #120e04;
+    }
+
+    .btn-dark {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-green {
+      background: rgba(0, 245, 160, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(0, 245, 160, 0.35);
+    }
+
+    .btn-cyan {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+
+    .btn-danger {
+      background: rgba(255, 77, 109, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(255, 77, 109, 0.35);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .presets span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .chip {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--gold);
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .msg.ok { color: var(--success); }
+    .msg.warn { color: var(--gold); }
+    .msg.err { color: var(--danger); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .stat .value {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .main-tab {
+      background: var(--bg-card-2);
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .main-tab.active {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .sub-tab {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .list-box {
+      display: grid;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      color: var(--gold);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .mini-btn.open {
+      border-color: rgba(0, 229, 255, 0.4);
+      color: var(--cyan);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-pill {
+      background: rgba(0, 229, 255, 0.11);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      color: var(--cyan);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .audit-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .meta-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      word-break: break-word;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 10px;
+    }
+
+    .color-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      cursor: pointer;
+    }
+
+    .color-swatch {
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 7px;
+    }
+
+    .color-code {
+      font-family: monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .img-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .img-card img {
+      width: 100%;
+      height: 100px;
+      object-fit: contain;
+      background: #08090c;
+      border-radius: 8px;
+    }
+
+    textarea.code-box {
+      width: 100%;
+      min-height: 280px;
+      background: #050507;
+      color: #f4ebd2;
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      border-radius: 14px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+      background: #08090d;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .preview-frame {
+      width: 100%;
+      max-width: 100%;
+      height: 420px;
+      border: none;
+      border-radius: 10px;
+      background: #ffffff;
+      transition: max-width 0.25s ease;
+    }
+
+    .preview-frame.mobile {
+      max-width: 390px;
+    }
+
+    .lab-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lab-meta strong {
+      color: var(--gold);
+      font-size: 0.92rem;
+      display: block;
+    }
+
+    .lab-meta small {
+      color: var(--muted);
+      font-size: 0.77rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--gold);
+      color: #110d03;
+      font-weight: 900;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: 0.3s ease;
+      z-index: 99999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="gold-ring"></div>
+    <div class="loader-text">Y7 LAB TITANIUM</div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <h1>Y7 LAB TITANIUM <span class="badge">SPEED &bull; 100 FILES &bull; ZIP</span></h1>
+        <p>پێڤانا خێرایا وەڵامدانەوەیێ، دەرئێخستنا هەتا 100 فایلان، 50+ پشکنین، Batch Scan، ZIP و Saved Lab</p>
+      </div>
+      <div class="pill">
+        <span class="dot"></span>
+        <span>Titanium Engine v6</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="input-row">
+        <input
+          id="urlInput"
+          type="text"
+          class="input-dark"
+          placeholder="لینکێ وێبسایتی بنڤیسە (بۆ نموونە https://example.com)"
+        />
+        <button id="scanBtn" class="btn btn-gold">⚡ Scan &amp; Measure</button>
+        <button id="analyzeBtn" class="btn btn-dark">🔍 Analyze &amp; Save</button>
+      </div>
+
+      <div class="presets">
+        <span>نموونە:</span>
+        <button class="chip" data-url="https://example.com">example.com</button>
+        <button class="chip" data-url="https://httpbin.org/html">httpbin HTML</button>
+      </div>
+
+      <div id="statusMsg" class="msg"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="label">Response Time</div>
+        <div id="statTime" class="value">0 ms</div>
+      </div>
+      <div class="stat">
+        <div class="label">Files Shown (Max 100)</div>
+        <div id="statFiles100" class="value">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Total URLs</div>
+        <div id="statUrls" class="value">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Images</div>
+        <div id="statImgs" class="value">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Colors</div>
+        <div id="statColors" class="value">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Comments / Forms</div>
+        <div id="statCommentsForms" class="value">0 / 0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Words / Lines</div>
+        <div id="statWordsLines" class="value">0 / 0</div>
+      </div>
+      <div class="stat">
+        <div class="label">HTML Size</div>
+        <div id="statSize" class="value">0 KB</div>
+      </div>
+    </div>
+
+    <div class="main-tabs">
+      <button class="main-tab active" data-panel="panel-files">📁 Files (Up to 100)</button>
+      <button class="main-tab" data-panel="panel-batch">🚀 Batch URLs</button>
+      <button class="main-tab" data-panel="panel-lab">🧪 Saved Lab</button>
+      <button class="main-tab" data-panel="panel-links">🔗 Links &amp; Paths</button>
+      <button class="main-tab" data-panel="panel-code">💻 HTML &amp; Finder</button>
+      <button class="main-tab" data-panel="panel-preview">👁 Live Preview</button>
+      <button class="main-tab" data-panel="panel-design">🎨 Colors &amp; Media</button>
+      <button class="main-tab" data-panel="panel-audit">🛡 50+ Checks &amp; Tags</button>
+    </div>
+
+    <!-- PANEL 1: FILES UP TO 100 -->
+    <div id="panel-files" class="panel active">
+      <div class="card">
+        <div class="section-top">
+          <div class="section-title">Extracted Files &amp; Assets (Up to 100 Items)</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="downloadZipBtn" class="btn btn-gold">📦 Download ZIP</button>
+            <button id="copyAll100Btn" class="btn btn-cyan">📋 Copy All 100 Files</button>
+            <button id="copyFilesBtn" class="btn btn-green">📋 Copy Shown</button>
+          </div>
+        </div>
+
+        <div class="input-row" style="margin-bottom: 12px;">
+          <input
+            id="fileFilter"
+            type="text"
+            class="input-dark"
+            placeholder="فلتەر بکە د ناڤ 100 فایلان دا (بۆ نموونە .js, .css, .svg, .png, .json)..."
+          />
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-fsub="allFiles">All Files (100)</button>
+          <button class="sub-tab" data-fsub="jsFiles">JS Files</button>
+          <button class="sub-tab" data-fsub="cssFiles">CSS Files</button>
+          <button class="sub-tab" data-fsub="mediaFiles">Media &amp; Icons</button>
+          <button class="sub-tab" data-fsub="otherFiles">Other Assets</button>
+        </div>
+
+        <div id="filesList" class="list-box">
+          <div class="item-row">هیچ فایلەک نەهاتییە دەرئێخستن هێشتا.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: BATCH SCANNER -->
+    <div id="panel-batch" class="panel">
+      <div class="card">
+        <div class="section-top">
+          <div class="section-title">Multi-URL Batch Scanner (Save All to Lab)</div>
+          <button id="runBatchBtn" class="btn btn-gold">🚀 Scan All URLs</button>
+        </div>
+        <textarea
+          id="batchUrlsBox"
+          class="code-box"
+          style="min-height: 150px;"
+          placeholder="هەر دێڕەکێ دا لینکەکێ وێبسایتی بنڤیسە، بۆ نموونە:&#10;https://example.com&#10;https://httpbin.org/html"
+        ></textarea>
+        <div id="batchLog" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: SAVED LAB -->
+    <div id="panel-lab" class="panel">
+      <div class="card">
+        <div class="section-top">
+          <div class="section-title">Y7 Saved Scans Lab</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="exportJsonBtn" class="btn btn-cyan">📤 Export .json</button>
+            <button id="clearLabBtn" class="btn btn-danger">🗑 Clear Lab</button>
+          </div>
+        </div>
+        <div id="labList" class="list-box">
+          <div class="item-row">هیچ پشکنینەکا سەیڤکری د Lab دا نینە هێشتا.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: LINKS & PATHS -->
+    <div id="panel-links" class="panel">
+      <div class="card">
+        <div class="section-top">
+          <div class="section-title">Extracted Links, Paths, Social, Comments &amp; Forms</div>
+          <button id="copyShownBtn" class="btn btn-green">📋 Copy Shown</button>
+        </div>
+
+        <div class="input-row" style="margin-bottom: 12px;">
+          <input
+            id="linkFilter"
+            type="text"
+            class="input-dark"
+            placeholder="فلتەر بکە د ناڤ لینک و ڕێڕەوان دا..."
+          />
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-sub="all">All URLs</button>
+          <button class="sub-tab" data-sub="a">Anchors (&lt;a&gt;)</button>
+          <button class="sub-tab" data-sub="paths">Relative Paths</button>
+          <button class="sub-tab" data-sub="social">Social &amp; Mail</button>
+          <button class="sub-tab" data-sub="comments">HTML Comments</button>
+          <button class="sub-tab" data-sub="forms">Forms &amp; Inputs</button>
+        </div>
+
+        <div id="linkList" class="list-box">
+          <div class="item-row">هیچ داتایەک نەهاتییە دەرئێخستن هێشتا.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 5: HTML & SEARCH -->
+    <div id="panel-code" class="panel">
+      <div class="card">
+        <div class="section-top">
+          <div class="section-title">HTML Source &amp; Finder</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="formatBtn" class="btn btn-cyan">✨ Format</button>
+            <button id="minifyBtn" class="btn btn-dark">⚡ Minify</button>
+            <button id="copyHtmlBtn" class="btn btn-green">📋 Copy HTML</button>
+            <button id="dlHtmlBtn" class="btn btn-gold">⬇ Download .html</button>
+            <button id="clearCodeBtn" class="btn btn-dark">🗑 Clear</button>
+          </div>
+        </div>
+
+        <div class="input-row" style="margin-bottom: 12px;">
+          <input
+            id="sourceSearchInput"
+            type="text"
+            class="input-dark"
+            placeholder="پەیڤەکێ یان تاگەکێ بنڤیسە بۆ ژمارتنا د ناڤ کۆدی دا..."
+          />
+          <button id="findInSourceBtn" class="btn btn-gold">🔎 Count Matches</button>
+        </div>
+
+        <textarea
+          id="htmlBox"
+          class="code-box"
+          placeholder="کۆدێ HTML یێ پەرەی دێ ل ڤێرێ دیار بیت، یان ب دەستی ل ڤێرێ دانی و Analyze &amp; Save بگری..."
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- PANEL 6: PREVIEW -->
+    <div id="panel-preview" class="panel">
+      <div class="card">
+        <div class="section-top">
+          <div class="section-title">Live Sandboxed Preview</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="modeDesktopBtn" class="btn btn-gold">🖥 Desktop</button>
+            <button id="modeMobileBtn" class="btn btn-dark">📱 Mobile</button>
+            <button id="refreshPreviewBtn" class="btn btn-cyan">🔄 Refresh</button>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <iframe id="previewFrame" class="preview-frame" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 7: COLORS & MEDIA -->
+    <div id="panel-design" class="panel">
+      <div class="card">
+        <div class="section-title" style="margin-bottom: 10px;">Fonts Detected</div>
+        <div id="fontBadges" class="badges">
+          <span class="tag-pill">No fonts scanned yet</span>
+        </div>
+
+        <div class="section-title" style="margin-bottom: 10px;">Extracted Colors (Click to Copy)</div>
+        <div id="colorsGrid" class="colors-grid">
+          <div class="item-row">هیچ رەنگەک نەهاتییە دیتن هێشتا.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-bottom: 10px;">Extracted Images</div>
+        <div id="imagesGrid" class="images-grid">
+          <div class="item-row">هیچ وێنەیەک نەهاتییە دیتن هێشتا.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 8: 50+ CHECKS & TAGS -->
+    <div id="panel-audit" class="panel">
+      <div class="card">
+        <div class="section-title" style="margin-bottom: 10px;">Detected Tech Stack</div>
+        <div id="techBadges" class="badges">
+          <span class="tag-pill">Waiting for scan...</span>
+        </div>
+
+        <div class="section-title" style="margin-bottom: 10px;">50+ Public Structure, SEO &amp; DOM Checks</div>
+        <div id="checks50Grid" class="audit-grid">
+          <div class="audit-box">No checks run yet.</div>
+        </div>
+
+        <div class="section-title" style="margin-bottom: 10px; margin-top: 12px;">Metadata Summary</div>
+        <div class="meta-grid" style="margin-bottom: 14px;">
+          <div class="meta-item">
+            <span>Page Title</span>
+            <strong id="metaTitle">—</strong>
+          </div>
+          <div class="meta-item">
+            <span>Meta Description</span>
+            <strong id="metaDesc">—</strong>
+          </div>
+          <div class="meta-item">
+            <span>Canonical / Icon</span>
+            <strong id="metaCanon">—</strong>
+          </div>
+          <div class="meta-item">
+            <span>Headings Summary</span>
+            <strong id="metaHeadings">—</strong>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-bottom: 10px;">Top HTML Tags</div>
+        <div id="tagBreakdown" class="badges">
+          <span class="tag-pill">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">کۆپی بوو!</div>
+
+  <script>
+    const LAB_KEY = "y7_lab_titanium_v6";
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("loader").classList.add("hidden");
+      }, 400);
+      renderLab();
+    });
+
+    const urlInput = document.getElementById("urlInput");
+    const scanBtn = document.getElementById("scanBtn");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const htmlBox = document.getElementById("htmlBox");
+    const statusMsg = document.getElementById("statusMsg");
+    const linkFilter = document.getElementById("linkFilter");
+    const linkList = document.getElementById("linkList");
+    const fileFilter = document.getElementById("fileFilter");
+    const filesList = document.getElementById("filesList");
+    const previewFrame = document.getElementById("previewFrame");
+    const toast = document.getElementById("toast");
+
+    let activeSub = "all";
+    let activeFSub = "allFiles";
+    let currentReport = null;
+
+    let buckets = {
+      all: [],
+      a: [],
+      paths: [],
+      social: [],
+      comments: [],
+      forms: []
+    };
+
+    let fileBuckets = {
+      allFiles: [],
+      jsFiles: [],
+      cssFiles: [],
+      mediaFiles: [],
+      otherFiles: []
+    };
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
+    function setMsg(text, type = "") {
+      statusMsg.textContent = text;
+      statusMsg.className = "msg " + type;
+    }
+
+    function normalizeUrl(raw) {
+      let s = raw.trim();
+      if (!s) return "";
+      if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+      return s;
+    }
+
+    async function copyText(text, msg = "کۆپی بوو!") {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(msg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+    }
+
+    document.querySelectorAll(".main-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".main-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.panel).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sub]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSub = btn.dataset.sub;
+        renderBucket();
+      });
+    });
+
+    document.querySelectorAll("[data-fsub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-fsub]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFSub = btn.dataset.fsub;
+        renderFilesBucket();
+      });
+    });
+
+    function resolveUrl(rel, base) {
+      if (!rel) return "";
+      if (/^https?:\/\//i.test(rel) || rel.startsWith("data:") || rel.startsWith("mailto:")) return rel;
+      if (!base) return rel;
+      try {
+        return new URL(rel, base).href;
+      } catch {
+        return rel;
+      }
+    }
+
+    function renderBucket() {
+      const q = linkFilter.value.trim().toLowerCase();
+      const list = (buckets[activeSub] || []).filter((x) =>
+        q ? x.toLowerCase().includes(q) : true
+      );
+
+      linkList.innerHTML = "";
+      if (!list.length) {
+        linkList.innerHTML = '<div class="item-row">هیچ ئەنجامەک نەهاتە دیتن.</div>';
+        return;
+      }
+
+      list.slice(0, 100).forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+
+        const sp = document.createElement("span");
+        sp.textContent = item;
+
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+
+        if (/^https?:\/\//i.test(item)) {
+          const openA = document.createElement("a");
+          openA.className = "mini-btn open";
+          openA.textContent = "Open";
+          openA.href = item;
+          openA.target = "_blank";
+          openA.rel = "noopener noreferrer";
+          actions.appendChild(openA);
+        }
+
+        const btn = document.createElement("button");
+        btn.className = "mini-btn";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", () => copyText(item, "کۆپی بوو!"));
+        actions.appendChild(btn);
+
+        row.appendChild(sp);
+        row.appendChild(actions);
+        linkList.appendChild(row);
+      });
+    }
+
+    function renderFilesBucket() {
+      const q = fileFilter.value.trim().toLowerCase();
+      const list = (fileBuckets[activeFSub] || []).filter((x) =>
+        q ? x.toLowerCase().includes(q) : true
+      );
+
+      filesList.innerHTML = "";
+      if (!list.length) {
+        filesList.innerHTML = '<div class="item-row">هیچ فایلەک نەهاتییە دەرئێخستن هێشتا.</div>';
+        return;
+      }
+
+      list.slice(0, 100).forEach((fUrl, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+
+        const sp = document.createElement("span");
+        sp.textContent = `${idx + 1}. ${fUrl}`;
+
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+
+        if (/^https?:\/\//i.test(fUrl)) {
+          const openLink = document.createElement("a");
+          openLink.className = "mini-btn open";
+          openLink.textContent = "Open";
+          openLink.href = fUrl;
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+          actions.appendChild(openLink);
+        }
+
+        const cBtn = document.createElement("button");
+        cBtn.className = "mini-btn";
+        cBtn.textContent = "Copy";
+        cBtn.addEventListener("click", () => copyText(fUrl, "لینکێ فایلێ کۆپی بوو!"));
+        actions.appendChild(cBtn);
+
+        row.appendChild(sp);
+        row.appendChild(actions);
+        filesList.appendChild(row);
+      });
+    }
+
+    function classifyFiles100(candidateUrls) {
+      const jsFiles = [];
+      const cssFiles = [];
+      const mediaFiles = [];
+      const otherFiles = [];
+
+      const unique = Array.from(new Set(candidateUrls)).filter(Boolean);
+
+      unique.forEach((u) => {
+        const clean = u.split("?")[0].split("#")[0].toLowerCase();
+        if (clean.endsWith(".js") || clean.endsWith(".mjs") || clean.includes(".js")) {
+          jsFiles.push(u);
+        } else if (clean.endsWith(".css") || clean.includes(".css")) {
+          cssFiles.push(u);
+        } else if (/\.(png|jpg|jpeg|gif|webp|svg|ico|mp4|webm|mp3|wav|avif)$/i.test(clean)) {
+          mediaFiles.push(u);
+        } else if (/\.(json|xml|woff|woff2|ttf|eot|pdf|zip|wasm|txt|map)$/i.test(clean)) {
+          otherFiles.push(u);
+        }
+      });
+
+      const combined = Array.from(new Set([
+        ...jsFiles,
+        ...cssFiles,
+        ...mediaFiles,
+        ...otherFiles,
+        ...unique.filter((x) => /^https?:\/\//i.test(x))
+      ])).slice(0, 100);
+
+      fileBuckets = {
+        allFiles: combined,
+        jsFiles: jsFiles.slice(0, 100),
+        cssFiles: cssFiles.slice(0, 100),
+        mediaFiles: mediaFiles.slice(0, 100),
+        otherFiles: otherFiles.slice(0, 100)
+      };
+
+      document.getElementById("statFiles100").textContent = fileBuckets.allFiles.length;
+      renderFilesBucket();
+    }
+
+    function build50PlusChecks(htmlText, doc, sourceUrl) {
+      const checks = [];
+      const q = (sel) => doc.querySelectorAll(sel).length;
+
+      checks.push(`1. HTTPS: ${sourceUrl.startsWith("https://") ? "Yes" : "No/Manual"}`);
+      checks.push(`2. HTML Size: ${(new Blob([htmlText]).size / 1024).toFixed(2)} KB`);
+      checks.push(`3. Total Elements: ${q("*")}`);
+      checks.push(`4. Divs: ${q("div")}`);
+      checks.push(`5. Spans: ${q("span")}`);
+      checks.push(`6. Paragraphs (p): ${q("p")}`);
+      checks.push(`7. Anchors (a): ${q("a")}`);
+      checks.push(`8. External Links: ${Array.from(doc.querySelectorAll("a[href]")).filter(a => /^https?:\/\//i.test(a.getAttribute("href"))).length}`);
+      checks.push(`9. Scripts Total: ${q("script")}`);
+      checks.push(`10. External JS: ${q("script[src]")}`);
+      checks.push(`11. Inline JS: ${doc.querySelectorAll("script:not([src])").length}`);
+      checks.push(`12. Stylesheets (link): ${q('link[rel="stylesheet"]')}`);
+      checks.push(`13. Inline Style Tags: ${q("style")}`);
+      checks.push(`14. Style Attributes: ${q("[style]")}`);
+      checks.push(`15. Images (img): ${q("img")}`);
+      checks.push(`16. Images Missing Alt: ${Array.from(doc.querySelectorAll("img")).filter(i => !i.getAttribute("alt")).length}`);
+      checks.push(`17. SVG Elements: ${q("svg")}`);
+      checks.push(`18. Videos: ${q("video")}`);
+      checks.push(`19. Audio: ${q("audio")}`);
+      checks.push(`20. Iframes: ${q("iframe")}`);
+      checks.push(`21. Forms: ${q("form")}`);
+      checks.push(`22. Inputs: ${q("input")}`);
+      checks.push(`23. Password Inputs: ${q('input[type="password"]')}`);
+      checks.push(`24. Hidden Inputs: ${q('input[type="hidden"]')}`);
+      checks.push(`25. Buttons: ${q("button")}`);
+      checks.push(`26. Textareas: ${q("textarea")}`);
+      checks.push(`27. Selects: ${q("select")}`);
+      checks.push(`28. Tables: ${q("table")}`);
+      checks.push(`29. Lists (ul/ol): ${q("ul") + q("ol")}`);
+      checks.push(`30. List Items (li): ${q("li")}`);
+      checks.push(`31. H1 Tags: ${q("h1")}`);
+      checks.push(`32. H2 Tags: ${q("h2")}`);
+      checks.push(`33. H3 Tags: ${q("h3")}`);
+      checks.push(`34. H4-H6 Tags: ${q("h4") + q("h5") + q("h6")}`);
+      checks.push(`35. Meta Tags: ${q("meta")}`);
+      checks.push(`36. Viewport Meta: ${q('meta[name="viewport"]') > 0 ? "Present" : "Missing"}`);
+      checks.push(`37. Description Meta: ${q('meta[name="description"]') > 0 ? "Present" : "Missing"}`);
+      checks.push(`38. OpenGraph Tags: ${q('meta[property^="og:"]')}`);
+      checks.push(`39. Twitter Meta Tags: ${q('meta[name^="twitter:"]')}`);
+      checks.push(`40. Canonical Link: ${q('link[rel="canonical"]') > 0 ? "Present" : "None"}`);
+      checks.push(`41. Icon / Favicon: ${q('link[rel*="icon"]') > 0 ? "Present" : "None"}`);
+      checks.push(`42. Data-* Attributes: ${q("[data-]")}`);
+      checks.push(`43. ARIA Attributes: ${Array.from(doc.querySelectorAll("*")).filter(el => Array.from(el.attributes).some(a => a.name.startsWith("aria-"))).length}`);
+      checks.push(`44. ID Attributes: ${q("[id]")}`);
+      checks.push(`45. Class Attributes: ${q("[class]")}`);
+      checks.push(`46. HTML Comments: ${(htmlText.match(/<!--[\s\S]*?-->/g) || []).length}`);
+      checks.push(`47. Raw HTTP(S) Matches: ${(htmlText.match(/https?:\/\/[^\s"'<>`]+/gi) || []).length}`);
+      checks.push(`48. Email / Mailto Links: ${(htmlText.match(/mailto:[^\s"'<>`]+/gi) || []).length}`);
+      checks.push(`49. Tel Links: ${(htmlText.match(/tel:[^\s"'<>`]+/gi) || []).length}`);
+      checks.push(`50. JSON-LD Scripts: ${q('script[type="application/ld+json"]')}`);
+      checks.push(`51. Header / Nav Tags: ${q("header") + q("nav")}`);
+      checks.push(`52. Footer Tags: ${q("footer")}`);
+
+      const grid = document.getElementById("checks50Grid");
+      grid.innerHTML = "";
+      checks.forEach((c) => {
+        const div = document.createElement("div");
+        div.className = "audit-box";
+        div.textContent = c;
+        grid.appendChild(div);
+      });
+    }
+
+    function runFullAnalysis(htmlText, sourceUrl = "", autoSaveLab = true, elapsedMs = 0) {
+      const bytes = new Blob([htmlText]).size;
+      const kb = (bytes / 1024).toFixed(2);
+      document.getElementById("statSize").textContent = `${kb} KB`;
+      document.getElementById("statTime").textContent = `${elapsedMs} ms`;
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, "text/html");
+
+      const aLinks = Array.from(doc.querySelectorAll("a[href]"))
+        .map((el) => el.getAttribute("href").trim())
+        .filter(Boolean);
+
+      const resolvedALinks = aLinks.map((h) => resolveUrl(h, sourceUrl));
+      const relativePaths = Array.from(new Set(
+        aLinks.filter((h) => !/^https?:\/\//i.test(h) && !h.startsWith("#") && !h.startsWith("javascript:"))
+      )).slice(0, 100);
+
+      const extScripts = Array.from(doc.querySelectorAll("script[src]"))
+        .map((el) => resolveUrl(el.getAttribute("src").trim(), sourceUrl))
+        .filter(Boolean);
+
+      const cssLinks = Array.from(doc.querySelectorAll('link[href]'))
+        .map((el) => resolveUrl(el.getAttribute("href").trim(), sourceUrl))
+        .filter(Boolean);
+
+      const imgSrcs = Array.from(doc.querySelectorAll("img[src]"))
+        .map((im) => resolveUrl(im.getAttribute("src").trim(), sourceUrl))
+        .filter(Boolean);
+
+      const mediaSrcs = Array.from(doc.querySelectorAll("video[src], audio[src], source[src]"))
+        .map((m) => resolveUrl(m.getAttribute("src").trim(), sourceUrl))
+        .filter(Boolean);
+
+      const rawUrls = Array.from(new Set(htmlText.match(/https?:\/\/[^\s"'<>`]+/gi) || []));
+
+      const comments = Array.from(htmlText.matchAll(/<!--([\s\S]*?)-->/g))
+        .map((m) => m[1].trim().replace(/\s+/g, " "))
+        .filter(Boolean)
+        .slice(0, 100);
+
+      const socialRegex = /(t\.me|telegram|youtube\.com|youtu\.be|instagram\.com|tiktok\.com|github\.com|x\.com|twitter\.com|facebook\.com|mailto:)/i;
+      const allUrlsCombined = Array.from(new Set([...resolvedALinks, ...extScripts, ...cssLinks, ...imgSrcs, ...mediaSrcs, ...rawUrls]));
+      const socialItems = allUrlsCombined.filter((u) => socialRegex.test(u)).slice(0, 100);
+
+      const forms = Array.from(doc.querySelectorAll("form")).map((f, i) => {
+        const action = f.getAttribute("action") || "(self)";
+        const method = (f.getAttribute("method") || "GET").toUpperCase();
+        const inputs = Array.from(f.querySelectorAll("input, select, textarea"))
+          .map((inp) => `${inp.tagName.toLowerCase()}[name="${inp.getAttribute("name") || ""}",type="${inp.getAttribute("type") || "text"}"]`)
+          .join(", ");
+        return `Form #${i + 1} (${method} -> ${action}): ${inputs || "no fields"}`;
+      });
+
+      const standaloneInputs = Array.from(doc.querySelectorAll("input")).map((inp) =>
+        `Input type="${inp.getAttribute("type") || "text"}" name="${inp.getAttribute("name") || ""}" placeholder="${inp.getAttribute("placeholder") || ""}"`
+      );
+
+      buckets = {
+        all: allUrlsCombined.slice(0, 100),
+        a: Array.from(new Set(resolvedALinks)).slice(0, 100),
+        paths: relativePaths,
+        social: socialItems,
+        comments,
+        forms: [...forms, ...standaloneInputs].slice(0, 100)
+      };
+
+      document.getElementById("statUrls").textContent = allUrlsCombined.length;
+      document.getElementById("statCommentsForms").textContent = `${comments.length} / ${forms.length}`;
+
+      const visibleText = (doc.body?.innerText || "").replace(/\s+/g, " ").trim();
+      const wordCount = visibleText ? visibleText.split(" ").length : 0;
+      const lineCount = htmlText ? htmlText.split("\n").length : 0;
+      document.getElementById("statWordsLines").textContent = `${wordCount} / ${lineCount}`;
+
+      renderBucket();
+      classifyFiles100([...extScripts, ...cssLinks, ...imgSrcs, ...mediaSrcs, ...rawUrls, ...resolvedALinks]);
+
+      const hexMatches = htmlText.match(/#(?:[0-9a-fA-F]{3}){1,2}\b/g) || [];
+      const rgbMatches = htmlText.match(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+(?:\s*,\s*[\d.]+)?\s*\)/gi) || [];
+      const uniqueColors = Array.from(new Set([...hexMatches.map((c) => c.toLowerCase()), ...rgbMatches])).slice(0, 40);
+      document.getElementById("statColors").textContent = uniqueColors.length;
+
+      const colorsGrid = document.getElementById("colorsGrid");
+      colorsGrid.innerHTML = "";
+      if (!uniqueColors.length) {
+        colorsGrid.innerHTML = '<div class="item-row">هیچ رەنگەک نەهاتە دیتن.</div>';
+      } else {
+        uniqueColors.forEach((col) => {
+          const cCard = document.createElement("div");
+          cCard.className = "color-card";
+          cCard.innerHTML = `<div class="color-swatch" style="background:${col}"></div><div class="color-code">${col}</div>`;
+          cCard.addEventListener("click", () => copyText(col, `رەنگ ${col} کۆپی بوو!`));
+          colorsGrid.appendChild(cCard);
+        });
+      }
+
+      const fontMatches = Array.from(htmlText.matchAll(/font-family\s*:\s*([^;}{]+)/gi)).map((m) => m[1].trim());
+      const googleFonts = Array.from(htmlText.matchAll(/fonts\.googleapis\.com\/css2?\?family=([^"'&]+)/gi)).map((m) => decodeURIComponent(m[1].replace(/\+/g, " ")));
+      const allFonts = Array.from(new Set([...googleFonts, ...fontMatches])).slice(0, 15);
+      const fontBadges = document.getElementById("fontBadges");
+      fontBadges.innerHTML = "";
+      (allFonts.length ? allFonts : ["System / Default Font"]).forEach((f) => {
+        const b = document.createElement("span");
+        b.className = "tag-pill";
+        b.textContent = f;
+        fontBadges.appendChild(b);
+      });
+
+      const uniqueImgs = Array.from(new Set(imgSrcs)).slice(0, 100);
+      document.getElementById("statImgs").textContent = uniqueImgs.length;
+
+      const imagesGrid = document.getElementById("imagesGrid");
+      imagesGrid.innerHTML = "";
+      if (!uniqueImgs.length) {
+        imagesGrid.innerHTML = '<div class="item-row">هیچ وێنەیەک نەهاتە دیتن.</div>';
+      } else {
+        uniqueImgs.slice(0, 48).forEach((src) => {
+          const card = document.createElement("div");
+          card.className = "img-card";
+          const imgEl = document.createElement("img");
+          imgEl.src = src;
+          imgEl.loading = "lazy";
+          imgEl.onerror = () => { imgEl.style.display = "none"; };
+          const btn = document.createElement("button");
+          btn.className = "mini-btn";
+          btn.textContent = "Copy URL";
+          btn.addEventListener("click", () => copyText(src, "لینکێ وێنەی کۆپی بوو!"));
+          card.appendChild(imgEl);
+          card.appendChild(btn);
+          imagesGrid.appendChild(card);
+        });
+      }
+
+      const lower = htmlText.toLowerCase();
+      const techs = [];
+      if (lower.includes("wp-content") || lower.includes("wordpress")) techs.push("WordPress");
+      if (lower.includes("__next") || lower.includes("_next/static")) techs.push("Next.js");
+      if (lower.includes("react") || doc.querySelector("[data-reactroot]")) techs.push("React");
+      if (lower.includes("vue") || doc.querySelector("[data-v-]")) techs.push("Vue.js");
+      if (lower.includes("tailwind")) techs.push("Tailwind CSS");
+      if (lower.includes("bootstrap")) techs.push("Bootstrap");
+      if (lower.includes("jquery")) techs.push("jQuery");
+      if (lower.includes("cloudflare")) techs.push("Cloudflare");
+      if (lower.includes("firebase")) techs.push("Firebase");
+      if (lower.includes("t.me/") || lower.includes("telegram")) techs.push("Telegram");
+      if (!techs.length) techs.push("HTML / CSS / JS");
+
+      const techBadges = document.getElementById("techBadges");
+      techBadges.innerHTML = "";
+      techs.forEach((t) => {
+        const el = document.createElement("span");
+        el.className = "tag-pill";
+        el.textContent = t;
+        techBadges.appendChild(el);
+      });
+
+      build50PlusChecks(htmlText, doc, sourceUrl);
+
+      const title = doc.querySelector("title")?.textContent?.trim() || "No title";
+      const desc = doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim() || "No description";
+      const canon = doc.querySelector('link[rel="canonical"]')?.getAttribute("href") || "None";
+      const favicon = doc.querySelector('link[rel~="icon"]')?.getAttribute("href") || "Default";
+      const h1Count = doc.querySelectorAll("h1").length;
+      const h2Count = doc.querySelectorAll("h2").length;
+
+      document.getElementById("metaTitle").textContent = title;
+      document.getElementById("metaDesc").textContent = desc;
+      document.getElementById("metaCanon").textContent = `Canon: ${canon} | Icon: ${favicon}`;
+      document.getElementById("metaHeadings").textContent = `H1: ${h1Count} / H2: ${h2Count}`;
+
+      const tagMap = {};
+      Array.from(doc.querySelectorAll("*")).forEach((el) => {
+        const tn = el.tagName.toLowerCase();
+        tagMap[tn] = (tagMap[tn] || 0) + 1;
+      });
+      const topTags = Object.entries(tagMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
+
+      const tagBreakdown = document.getElementById("tagBreakdown");
+      tagBreakdown.innerHTML = "";
+      topTags.forEach(([tag, cnt]) => {
+        const el = document.createElement("span");
+        el.className = "tag-pill";
+        el.textContent = `<${tag}> : ${cnt}`;
+        tagBreakdown.appendChild(el);
+      });
+
+      previewFrame.srcdoc = htmlText;
+
+      currentReport = {
+        id: Date.now().toString(),
+        target: sourceUrl || "Manual-HTML-Input",
+        title,
+        sizeKb: kb,
+        responseMs: elapsedMs,
+        filesShown100: fileBuckets.allFiles.length,
+        urlsCount: allUrlsCombined.length,
+        colorsCount: uniqueColors.length,
+        imagesCount: uniqueImgs.length,
+        techs,
+        savedAt: new Date().toLocaleString(),
+        html: htmlText
+      };
+
+      if (autoSaveLab) {
+        saveToLab(currentReport);
+      }
+    }
+
+    function saveToLab(rep) {
+      try {
+        let items = JSON.parse(localStorage.getItem(LAB_KEY) || "[]");
+        items.unshift(rep);
+        items = items.slice(0, 35);
+        localStorage.setItem(LAB_KEY, JSON.stringify(items));
+        renderLab();
+      } catch (_) {}
+    }
+
+    function renderLab() {
+      const labList = document.getElementById("labList");
+      let items = [];
+      try {
+        items = JSON.parse(localStorage.getItem(LAB_KEY) || "[]");
+      } catch (_) {}
+
+      labList.innerHTML = "";
+      if (!items.length) {
+        labList.innerHTML = '<div class="item-row">هیچ پشکنینەکا سەیڤکری د Lab دا نینە هێشتا.</div>';
+        return;
+      }
+
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "lab-card";
+
+        const info = document.createElement("div");
+        info.className = "lab-meta";
+        info.innerHTML = `
+          <strong>${item.target}</strong>
+          <small>${item.title} • ${item.responseMs || 0} ms • ${item.sizeKb} KB • ${item.filesShown100 || 0} Files • ${item.savedAt}</small>
+        `;
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "8px";
+        actions.style.flexWrap = "wrap";
+
+        const loadBtn = document.createElement("button");
+        loadBtn.className = "btn btn-gold";
+        loadBtn.textContent = "📂 Open in Lab";
+        loadBtn.addEventListener("click", () => {
+          urlInput.value = item.target.startsWith("http") ? item.target : "";
+          htmlBox.value = item.html;
+          runFullAnalysis(item.html, item.target.startsWith("http") ? item.target : "", false, item.responseMs || 0);
+          document.querySelector('[data-panel="panel-files"]').click();
+          showToast("راپۆرت ژ Lab هاتە ڤەکرن!");
+        });
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn btn-green";
+        copyBtn.textContent = "📋 HTML";
+        copyBtn.addEventListener("click", () => copyText(item.html, "کۆدێ HTML یێ راپۆرتێ کۆپی بوو!"));
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn btn-danger";
+        delBtn.textContent = "✖";
+        delBtn.addEventListener("click", () => {
+          const next = items.filter((x) => x.id !== item.id);
+          localStorage.setItem(LAB_KEY, JSON.stringify(next));
+          renderLab();
+          showToast("ژ Lab هاتە ژێبرن.");
+        });
+
+        actions.appendChild(loadBtn);
+        actions.appendChild(copyBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(info);
+        card.appendChild(actions);
+        labList.appendChild(card);
+      });
+    }
+
+    async function fetchWithTimeout(url, timeoutMs = 8500) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        if (!text || !text.trim()) throw new Error("Empty");
+        return text;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchSiteHtml(targetUrl) {
+      const endpoints = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        `https://thingproxy.freeboard.io/fetch/${targetUrl}`
+      ];
+
+      for (const ep of endpoints) {
+        try {
+          return await fetchWithTimeout(ep, 8500);
+        } catch (_) {}
+      }
+      throw new Error("وێبسایت ب رێکا Proxy/CORS ڕێک نەدا یان پەیوەندی سست بوو.");
+    }
+
+    scanBtn.addEventListener("click", async () => {
+      const target = normalizeUrl(urlInput.value);
+      if (!target) {
+        setMsg("هیڤیە لینکەکێ بنڤیسە!", "err");
+        return;
+      }
+
+      urlInput.value = target;
+      scanBtn.disabled = true;
+      scanBtn.textContent = "⚡ Measuring...";
+      setMsg("خەریکە خێرایا وەڵامدانەوەیێ دپێڤیت و کۆدی شیکەر دکەت...", "warn");
+
+      const t0 = performance.now();
+      try {
+        const html = await fetchSiteHtml(target);
+        const elapsed = Math.round(performance.now() - t0);
+        htmlBox.value = html;
+        runFullAnalysis(html, target, true, elapsed);
+        setMsg(`✅ پشکنین ب ${elapsed}ms تمام بوو و د Y7 Lab دا سەیڤ بوو!`, "ok");
+      } catch (err) {
+        setMsg(`⚠️ ${err.message} — بشێی کۆدێ HTML ل تابێ HTML & Finder دانی و Analyze & Save بگری.`, "warn");
+      } finally {
+        scanBtn.disabled = false;
+        scanBtn.textContent = "⚡ Scan & Measure";
+      }
+    });
+
+    document.getElementById("runBatchBtn").addEventListener("click", async () => {
+      const lines = document.getElementById("batchUrlsBox").value
+        .split("\n")
+        .map((l) => normalizeUrl(l))
+        .filter(Boolean);
+
+      if (!lines.length) {
+        document.getElementById("batchLog").textContent = "هیچ لینکەک نەهاتییە نڤیسین!";
+        document.getElementById("batchLog").className = "msg err";
+        return;
+      }
+
+      const bBtn = document.getElementById("runBatchBtn");
+      bBtn.disabled = true;
+      bBtn.textContent = "⏳ Scanning Batch...";
+      const logEl = document.getElementById("batchLog");
+      logEl.className = "msg warn";
+
+      let okCount = 0;
+      for (let i = 0; i < lines.length; i++) {
+        const u = lines[i];
+        logEl.textContent = `(${i + 1}/${lines.length}) Scanning ${u}...`;
+        try {
+          const t0 = performance.now();
+          const html = await fetchSiteHtml(u);
+          const ms = Math.round(performance.now() - t0);
+          htmlBox.value = html;
+          urlInput.value = u;
+          runFullAnalysis(html, u, true, ms);
+          okCount++;
+        } catch (_) {}
+      }
+
+      logEl.textContent = `✅ Batch تمام بوو: ${okCount} ژ ${lines.length} وێبسایتان هاتنە سەیڤکرن د Y7 Lab دا.`;
+      logEl.className = "msg ok";
+      bBtn.disabled = false;
+      bBtn.textContent = "🚀 Scan All URLs";
+    });
+
+    analyzeBtn.addEventListener("click", () => {
+      if (!htmlBox.value.trim()) {
+        setMsg("هیچ کۆدەکێ HTML د خانەیا HTML دا نینە!", "err");
+        return;
+      }
+      const u = urlInput.value ? normalizeUrl(urlInput.value) : "";
+      runFullAnalysis(htmlBox.value, u, true, 0);
+      setMsg("✅ کۆد هاتە شیکرن و د Y7 Lab دا سەیڤ بوو!", "ok");
+    });
+
+    linkFilter.addEventListener("input", renderBucket);
+    fileFilter.addEventListener("input", renderFilesBucket);
+
+    document.getElementById("copyAll100Btn").addEventListener("click", () => {
+      const list = (fileBuckets.allFiles || []).slice(0, 100);
+      if (!list.length) {
+        setMsg("هیچ فایلەک نینە بۆ کۆپی کرنێ!", "err");
+        return;
+      }
+      copyText(list.join("\n"), `هەمی ${list.length} فایل کۆپی بوون!`);
+    });
+
+    document.getElementById("copyFilesBtn").addEventListener("click", () => {
+      const q = fileFilter.value.trim().toLowerCase();
+      const list = (fileBuckets[activeFSub] || []).filter((x) => (q ? x.toLowerCase().includes(q) : true)).slice(0, 100);
+      if (!list.length) {
+        setMsg("هیچ فایلەک نینە بۆ کۆپی کرنێ!", "err");
+        return;
+      }
+      copyText(list.join("\n"), `${list.length} فایل هاتنە کۆپی کرن!`);
+    });
+
+    document.getElementById("copyShownBtn").addEventListener("click", () => {
+      const q = linkFilter.value.trim().toLowerCase();
+      const list = (buckets[activeSub] || []).filter((x) => (q ? x.toLowerCase().includes(q) : true)).slice(0, 100);
+      if (!list.length) {
+        setMsg("هیچ تشتەک نینە بۆ کۆپی کرنێ!", "err");
+        return;
+      }
+      copyText(list.join("\n"), `${list.length} ئایتم کۆپی بوون!`);
+    });
+
+    async function fetchTextSafe(url) {
+      try {
+        return await fetchWithTimeout(url, 6000);
+      } catch (_) {}
+
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+      ];
+
+      for (const p of proxies) {
+        try {
+          return await fetchWithTimeout(p, 6500);
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function safeFileName(rawUrl, index, fallbackExt) {
+      try {
+        const u = new URL(rawUrl);
+        let base = u.pathname.split("/").filter(Boolean).pop() || `file_${index}${fallbackExt}`;
+        base = base.replace(/[^a-zA-Z0-9._-]/g, "_");
+        if (!base.includes(".")) base += fallbackExt;
+        return `${index + 1}_${base}`;
+      } catch {
+        return `asset_${index + 1}${fallbackExt}`;
+      }
+    }
+
+    document.getElementById("downloadZipBtn").addEventListener("click", async () => {
+      if (!htmlBox.value.trim()) {
+        setMsg("پێشتر پشکنینەکێ بکە یان کۆدێ HTML دانە!", "err");
+        return;
+      }
+      if (typeof JSZip === "undefined") {
+        setMsg("کتێبخانەیا JSZip بار نەبوو.", "err");
+        return;
+      }
+
+      const zipBtn = document.getElementById("downloadZipBtn");
+      zipBtn.disabled = true;
+      zipBtn.textContent = "📦 Packing...";
+      setMsg("خەریکە فایلان کۆم دکەت و د ZIP دا دپێچیت...", "warn");
+
+      try {
+        const zip = new JSZip();
+        zip.file("index.html", htmlBox.value);
+
+        const textTargets = [
+          ...fileBuckets.jsFiles.map((u) => ({ url: u, folder: "js", ext: ".js" })),
+          ...fileBuckets.cssFiles.map((u) => ({ url: u, folder: "css", ext: ".css" }))
+        ].slice(0, 35);
+
+        const fetchedLog = [];
+
+        for (let i = 0; i < textTargets.length; i++) {
+          const item = textTargets[i];
+          if (!/^https?:\/\//i.test(item.url)) continue;
+          const content = await fetchTextSafe(item.url);
+          if (content && content.length > 0 && content.length < 3000000) {
+            const fname = safeFileName(item.url, i, item.ext);
+            zip.folder(item.folder).file(fname, content);
+            fetchedLog.push(`${item.folder}/${fname} <- ${item.url}`);
+          }
+        }
+
+        const manifest = [
+          "=== Y7 LAB TITANIUM ZIP BUNDLE ===",
+          `Target: ${urlInput.value || "Manual HTML"}`,
+          `Date: ${new Date().toISOString()}`,
+          "",
+          "--- Saved Code Files ---",
+          ...(fetchedLog.length ? fetchedLog : ["None"]),
+          "",
+          "--- Extracted Files (Up to 100) ---",
+          ...fileBuckets.allFiles.slice(0, 100)
+        ];
+
+        zip.file("y7-titanium-manifest.txt", manifest.join("\n"));
+
+        const blob = await zip.generateAsync({ type: "blob" });
+        const dlUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = dlUrl;
+        a.download = "y7-titanium-bundle.zip";
+        a.click();
+        URL.revokeObjectURL(dlUrl);
+
+        setMsg(`✅ ZIP داگرتن تمام بوو (${fetchedLog.length} فایلێن کۆدی هاتنە گرتن).`, "ok");
+        showToast("فایلێ ZIP هاتە داگرتن!");
+      } catch (_) {
+        setMsg("⚠️ چێکرنا ZIPی تووشی کێشەیەکێ بوو.", "err");
+      } finally {
+        zipBtn.disabled = false;
+        zipBtn.textContent = "📦 Download ZIP";
+      }
+    });
+
+    document.getElementById("findInSourceBtn").addEventListener("click", () => {
+      const term = document.getElementById("sourceSearchInput").value;
+      if (!term) {
+        setMsg("پەیڤەکێ بنڤیسە بۆ لێگەڕینێ!", "err");
+        return;
+      }
+      const matches = htmlBox.value.split(term).length - 1;
+      setMsg(`🔎 "${term}" — ${matches} جاران د ناڤ کۆدێ HTML دا هاتییە.`, matches > 0 ? "ok" : "warn");
+    });
+
+    document.getElementById("formatBtn").addEventListener("click", () => {
+      if (!htmlBox.value.trim()) return;
+      htmlBox.value = htmlBox.value.replace(/>\s*</g, ">\n<").trim();
+      showToast("کۆد هاتە ڕێکخستن!");
+    });
+
+    document.getElementById("minifyBtn").addEventListener("click", () => {
+      if (!htmlBox.value.trim()) return;
+      htmlBox.value = htmlBox.value.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim();
+      showToast("کۆد هاتە بچووک کرن!");
+    });
+
+    document.getElementById("copyHtmlBtn").addEventListener("click", () => {
+      if (!htmlBox.value) return;
+      copyText(htmlBox.value, "کۆدێ HTML کۆپی بوو!");
+    });
+
+    document.getElementById("dlHtmlBtn").addEventListener("click", () => {
+      if (!htmlBox.value) return;
+      const blob = new Blob([htmlBox.value], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "y7-titanium-export.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("فایلێ HTML هاتە داگرتن!");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (!currentReport) {
+        setMsg("پێشتر پشکنینەکێ بکە دا راپۆرتا JSON چێبیت!", "err");
+        return;
+      }
+      const blob = new Blob([JSON.stringify(currentReport, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "y7-titanium-report.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("راپۆرتا JSON هاتە داگرتن!");
+    });
+
+    document.getElementById("modeDesktopBtn").addEventListener("click", () => {
+      previewFrame.classList.remove("mobile");
+      showToast("Desktop Preview");
+    });
+
+    document.getElementById("modeMobileBtn").addEventListener("click", () => {
+      previewFrame.classList.add("mobile");
+      showToast("Mobile Preview");
+    });
+
+    document.getElementById("refreshPreviewBtn").addEventListener("click", () => {
+      previewFrame.srcdoc = htmlBox.value;
+      showToast("پێشبینین هاتە نویکرن!");
+    });
+
+    document.getElementById("clearLabBtn").addEventListener("click", () => {
+      localStorage.removeItem(LAB_KEY);
+      renderLab();
+      showToast("هەمی راپۆرتێن Lab هاتنە پاقژکرن.");
+    });
+
+    document.getElementById("clearCodeBtn").addEventListener("click", () => {
+      htmlBox.value = "";
+      previewFrame.srcdoc = "";
+      showToast("کۆد هاتە پاقژکرن.");
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        urlInput.value = chip.dataset.url;
+        scanBtn.click();
+      });
+    });
+  </script>
+</body>
+</html>
