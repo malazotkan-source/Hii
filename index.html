@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Y7 LAB TITANIUM // Speed, 100-File &amp; ZIP Lab</title>
+  <title>Y7 LAB TITANIUM v8 // Turbo Speed, 100-File &amp; ZIP Lab</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
@@ -32,8 +32,8 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 85% 8%, rgba(255, 209, 102, 0.16), transparent 44%),
-        radial-gradient(circle at 10% 90%, rgba(0, 229, 255, 0.11), transparent 45%),
+        radial-gradient(circle at 85% 8%, rgba(255, 209, 102, 0.17), transparent 44%),
+        radial-gradient(circle at 10% 90%, rgba(0, 229, 255, 0.12), transparent 45%),
         var(--bg-dark);
       color: var(--text);
       min-height: 100vh;
@@ -50,7 +50,7 @@
       align-items: center;
       justify-content: center;
       z-index: 99999;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
     #loader.hidden {
@@ -65,7 +65,7 @@
       border: 3px solid rgba(255, 209, 102, 0.15);
       border-top-color: var(--gold);
       border-right-color: var(--cyan);
-      animation: spin 0.72s linear infinite;
+      animation: spin 0.65s linear infinite;
       margin-bottom: 14px;
     }
 
@@ -81,7 +81,7 @@
     }
 
     .container {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 18px 14px 80px;
     }
@@ -92,7 +92,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      background: linear-gradient(135deg, rgba(255, 209, 102, 0.17), rgba(20, 22, 31, 0.96));
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.18), rgba(20, 22, 31, 0.97));
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 20px;
@@ -267,7 +267,7 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
@@ -286,7 +286,7 @@
     }
 
     .stat .value {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
       color: var(--gold);
     }
@@ -515,7 +515,7 @@
 
     textarea.code-box {
       width: 100%;
-      min-height: 280px;
+      min-height: 260px;
       background: #050507;
       color: #f4ebd2;
       border: 1px solid rgba(255, 209, 102, 0.2);
@@ -599,18 +599,18 @@
 <body>
   <div id="loader">
     <div class="gold-ring"></div>
-    <div class="loader-text">Y7 LAB TITANIUM</div>
+    <div class="loader-text">Y7 LAB TITANIUM v8</div>
   </div>
 
   <div class="container">
     <div class="header">
       <div class="brand">
-        <h1>Y7 LAB TITANIUM <span class="badge">SPEED &bull; 100 FILES &bull; ZIP</span></h1>
-        <p>پێڤانا خێرایا وەڵامدانەوەیێ، دەرئێخستنا هەتا 100 فایلان، 50+ پشکنین، Batch Scan، ZIP و Saved Lab</p>
+        <h1>Y7 LAB TITANIUM v8 <span class="badge">TURBO SPEED &bull; 100 FILES &bull; ZIP</span></h1>
+        <p>پێڤانا خێرایا وەڵامدانەوەیێ، پشکنینا ڕێڕەوێن گشتی یێن ئەدمینی، 100 فایل، کۆی هەڵەکان، چارەسەر، راپۆرت و ZIP</p>
       </div>
       <div class="pill">
         <span class="dot"></span>
-        <span>Titanium Engine v6</span>
+        <span>Titanium Turbo v8</span>
       </div>
     </div>
 
@@ -622,7 +622,7 @@
           class="input-dark"
           placeholder="لینکێ وێبسایتی بنڤیسە (بۆ نموونە https://example.com)"
         />
-        <button id="scanBtn" class="btn btn-gold">⚡ Scan &amp; Measure</button>
+        <button id="scanBtn" class="btn btn-gold">⚡ Turbo Scan</button>
         <button id="analyzeBtn" class="btn btn-dark">🔍 Analyze &amp; Save</button>
       </div>
 
@@ -645,6 +645,14 @@
         <div id="statFiles100" class="value">0</div>
       </div>
       <div class="stat">
+        <div class="label">Public Admin Paths</div>
+        <div id="statAdminPaths" class="value">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">کۆی هەڵەکان (HTML)</div>
+        <div id="statErrors" class="value">0</div>
+      </div>
+      <div class="stat">
         <div class="label">Total URLs</div>
         <div id="statUrls" class="value">0</div>
       </div>
@@ -657,14 +665,6 @@
         <div id="statColors" class="value">0</div>
       </div>
       <div class="stat">
-        <div class="label">Comments / Forms</div>
-        <div id="statCommentsForms" class="value">0 / 0</div>
-      </div>
-      <div class="stat">
-        <div class="label">Words / Lines</div>
-        <div id="statWordsLines" class="value">0 / 0</div>
-      </div>
-      <div class="stat">
         <div class="label">HTML Size</div>
         <div id="statSize" class="value">0 KB</div>
       </div>
@@ -672,13 +672,17 @@
 
     <div class="main-tabs">
       <button class="main-tab active" data-panel="panel-files">📁 Files (Up to 100)</button>
+      <button class="main-tab" data-panel="panel-admin">🕵️ ئەدمین (Public Paths)</button>
+      <button class="main-tab" data-panel="panel-net">🌐 پۆرتەکان، DNS &amp; SSL</button>
+      <button class="main-tab" data-panel="panel-errors">⚠️ کۆی هەڵەکان &amp; چارەسەر</button>
       <button class="main-tab" data-panel="panel-batch">🚀 Batch URLs</button>
       <button class="main-tab" data-panel="panel-lab">🧪 Saved Lab</button>
       <button class="main-tab" data-panel="panel-links">🔗 Links &amp; Paths</button>
       <button class="main-tab" data-panel="panel-code">💻 HTML &amp; Finder</button>
       <button class="main-tab" data-panel="panel-preview">👁 Live Preview</button>
       <button class="main-tab" data-panel="panel-design">🎨 Colors &amp; Media</button>
-      <button class="main-tab" data-panel="panel-audit">🛡 50+ Checks &amp; Tags</button>
+      <button class="main-tab" data-panel="panel-audit">🛡 50+ Checks &amp; راپۆرت</button>
+      <button class="main-tab" data-panel="panel-about">ℹ️ دەربارە</button>
     </div>
 
     <!-- PANEL 1: FILES UP TO 100 -->
@@ -716,7 +720,47 @@
       </div>
     </div>
 
-    <!-- PANEL 2: BATCH SCANNER -->
+    <!-- PANEL 2: ADMIN PUBLIC PATHS -->
+    <div id="panel-admin" class="panel">
+      <div class="card">
+        <div class="section-top">
+          <div class="section-title">ئەدمین — لیستەیا ڕێڕەوێن گشتی یێن Login / Admin (بۆ ڤەکرنێ)</div>
+        </div>
+        <p style="color:var(--muted); font-size:0.82rem; margin-bottom:12px;">
+          لینکێن گشتی یێن ناسیار ل سەر دۆمێینی ئامادە دکەت دا بشێی ب `Open` د تابەکێ نوو دا ڤەکەی. داتایێن چوونەژوورێ (یوزەر و پاسۆرد) ل ڤێرە نینن و ناهێنە دەرئێخستن.
+        </p>
+        <div id="adminPathsList" class="list-box">
+          <div class="item-row">لینکەکێ وێبسایتی بنڤیسە و Turbo Scan بگری.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: PORTS, DNS & SSL -->
+    <div id="panel-net" class="panel">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:10px;">پۆرتەکان، DNS &amp; SSL (Public Host &amp; Protocol Info)</div>
+        <div id="netInfoList" class="list-box">
+          <div class="item-row">براوزەر ڕاستەوخۆ پۆرتێن TCP/UDP ناسکان بکەت؛ لێرە پروتۆکۆل (HTTPS/HTTP)، هێدەرێن `meta` و هۆستێن ناڤ کۆدی نیشان ددەت.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: ERRORS & FIXES -->
+    <div id="panel-errors" class="panel">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:10px;">⚠️ کۆی هەڵەکان (HTML &amp; Structure Issues)</div>
+        <div id="errorsList" class="list-box" style="margin-bottom:16px;">
+          <div class="item-row">پێشتر پشکنینەکێ بکە.</div>
+        </div>
+
+        <div class="section-title" style="margin-bottom:10px;">🔧 چارەسەر (Public Code Improvements)</div>
+        <div id="fixesList" class="list-box">
+          <div class="item-row">پشتی پشکنینێ، چارەسەر و پێشنیارێن گشتی ل ڤێرە دیار دبن.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 5: BATCH SCANNER -->
     <div id="panel-batch" class="panel">
       <div class="card">
         <div class="section-top">
@@ -733,7 +777,7 @@
       </div>
     </div>
 
-    <!-- PANEL 3: SAVED LAB -->
+    <!-- PANEL 6: SAVED LAB -->
     <div id="panel-lab" class="panel">
       <div class="card">
         <div class="section-top">
@@ -749,7 +793,7 @@
       </div>
     </div>
 
-    <!-- PANEL 4: LINKS & PATHS -->
+    <!-- PANEL 7: LINKS & PATHS -->
     <div id="panel-links" class="panel">
       <div class="card">
         <div class="section-top">
@@ -781,7 +825,7 @@
       </div>
     </div>
 
-    <!-- PANEL 5: HTML & SEARCH -->
+    <!-- PANEL 8: HTML & SEARCH -->
     <div id="panel-code" class="panel">
       <div class="card">
         <div class="section-top">
@@ -813,7 +857,7 @@
       </div>
     </div>
 
-    <!-- PANEL 6: PREVIEW -->
+    <!-- PANEL 9: PREVIEW -->
     <div id="panel-preview" class="panel">
       <div class="card">
         <div class="section-top">
@@ -830,7 +874,7 @@
       </div>
     </div>
 
-    <!-- PANEL 7: COLORS & MEDIA -->
+    <!-- PANEL 10: COLORS & MEDIA -->
     <div id="panel-design" class="panel">
       <div class="card">
         <div class="section-title" style="margin-bottom: 10px;">Fonts Detected</div>
@@ -852,10 +896,14 @@
       </div>
     </div>
 
-    <!-- PANEL 8: 50+ CHECKS & TAGS -->
+    <!-- PANEL 11: 50+ CHECKS & REPORT -->
     <div id="panel-audit" class="panel">
       <div class="card">
-        <div class="section-title" style="margin-bottom: 10px;">Detected Tech Stack</div>
+        <div class="section-top">
+          <div class="section-title">راپۆرت و تەکنۆلۆژیا</div>
+          <button id="copyReportBtn" class="btn btn-green">📋 Copy Report</button>
+        </div>
+
         <div id="techBadges" class="badges">
           <span class="tag-pill">Waiting for scan...</span>
         </div>
@@ -891,17 +939,41 @@
         </div>
       </div>
     </div>
+
+    <!-- PANEL 12: ABOUT -->
+    <div id="panel-about" class="panel">
+      <div class="card">
+        <div class="section-title" style="margin-bottom: 8px;">دەربارە — Y7 LAB TITANIUM v8</div>
+        <p style="color:var(--muted); font-size:0.86rem;">
+          ئەڤ پڕۆژەیە ب AI هاتییە چێکرن بۆ شیکرنا گشتی یا کۆدێ `HTML`، لینکێن گشتی یێن ئەدمینی، پێڤانا خێرایا وەڵامدانەوەیێ، 100 فایل و ZIP.
+        </p>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast">کۆپی بوو!</div>
 
   <script>
-    const LAB_KEY = "y7_lab_titanium_v6";
+    const LAB_KEY = "y7_lab_titanium_v8";
+    const PUBLIC_ADMIN_PATHS = [
+      "/admin",
+      "/admin/login",
+      "/administrator",
+      "/login",
+      "/signin",
+      "/dashboard",
+      "/wp-admin",
+      "/wp-login.php",
+      "/user/login",
+      "/portal",
+      "/cpanel",
+      "/manager"
+    ];
 
     window.addEventListener("load", () => {
       setTimeout(() => {
         document.getElementById("loader").classList.add("hidden");
-      }, 400);
+      }, 320);
       renderLab();
     });
 
@@ -941,7 +1013,7 @@
     function showToast(text) {
       toast.textContent = text;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1900);
+      setTimeout(() => toast.classList.remove("show"), 1850);
     }
 
     function setMsg(text, type = "") {
@@ -1008,6 +1080,142 @@
       } catch {
         return rel;
       }
+    }
+
+    function renderAdminPaths(sourceUrl) {
+      const box = document.getElementById("adminPathsList");
+      box.innerHTML = "";
+      let origin = "";
+      try {
+        origin = new URL(sourceUrl).origin;
+      } catch {
+        origin = "";
+      }
+
+      if (!origin) {
+        box.innerHTML = '<div class="item-row">لینکەکێ دروست یێ وێبسایتی بنڤیسە.</div>';
+        document.getElementById("statAdminPaths").textContent = "0";
+        return;
+      }
+
+      const list = PUBLIC_ADMIN_PATHS.map((p) => origin + p);
+      document.getElementById("statAdminPaths").textContent = list.length;
+
+      list.forEach((fullUrl) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+
+        const sp = document.createElement("span");
+        sp.textContent = fullUrl;
+
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+
+        const openBtn = document.createElement("a");
+        openBtn.className = "mini-btn open";
+        openBtn.textContent = "Open";
+        openBtn.href = fullUrl;
+        openBtn.target = "_blank";
+        openBtn.rel = "noopener noreferrer";
+
+        const cpBtn = document.createElement("button");
+        cpBtn.className = "mini-btn";
+        cpBtn.textContent = "Copy";
+        cpBtn.addEventListener("click", () => copyText(fullUrl, "لینک کۆپی بوو!"));
+
+        actions.appendChild(openBtn);
+        actions.appendChild(cpBtn);
+        row.appendChild(sp);
+        row.appendChild(actions);
+        box.appendChild(row);
+      });
+    }
+
+    function renderNetInfo(htmlText, doc, sourceUrl) {
+      const box = document.getElementById("netInfoList");
+      box.innerHTML = "";
+      const isHttps = sourceUrl.startsWith("https://");
+      const hasViewport = Boolean(doc.querySelector('meta[name="viewport"]'));
+      const hasCsp = Boolean(doc.querySelector('meta[http-equiv="Content-Security-Policy"]'));
+
+      const rawUrls = Array.from(new Set(htmlText.match(/https?:\/\/[^\s"'<>`]+/gi) || []));
+      const hosts = Array.from(new Set(rawUrls.map((u) => {
+        try { return new URL(u).hostname; } catch { return null; }
+      }).filter(Boolean))).slice(0, 35);
+
+      const summaryRows = [
+        `SSL / HTTPS: ${isHttps ? "HTTPS Active" : "Not HTTPS / Manual HTML"}`,
+        `Meta Viewport: ${hasViewport ? "Present" : "Missing"}`,
+        `Meta CSP: ${hasCsp ? "Present" : "Not in HTML"}`,
+        `Ports Note: Browser JS cannot scan raw TCP/UDP ports directly; showing public hosts found in page:`
+      ];
+
+      summaryRows.forEach((txt) => {
+        const d = document.createElement("div");
+        d.className = "item-row";
+        d.textContent = txt;
+        box.appendChild(d);
+      });
+
+      hosts.forEach((h) => {
+        const d = document.createElement("div");
+        d.className = "item-row";
+        d.textContent = `Host / DNS Ref: ${h}`;
+        box.appendChild(d);
+      });
+    }
+
+    function renderErrorsAndFixes(htmlText, doc) {
+      const errors = [];
+      const fixes = [];
+
+      if (!doc.querySelector('meta[name="viewport"]')) {
+        errors.push("نەبوونا تاگێ <meta name=\"viewport\"> د ناڤ <head> دا.");
+        fixes.push("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> زێدە بکە.");
+      }
+      if (!doc.querySelector("title") || !doc.querySelector("title").textContent.trim()) {
+        errors.push("پەرە ناڤێ <title> یێ دیار نینە.");
+        fixes.push("ناڤەکێ ڕوون بۆ <title> بنڤیسە.");
+      }
+      if (doc.querySelectorAll("h1").length === 0) {
+        errors.push("هیچ سەردێڕەکێ <h1> د پەرەی دا نینە.");
+        fixes.push("ئێک سەردێڕێ سەرەکی یێ <h1> د پەرەی دا دانی.");
+      }
+      const missingAlt = Array.from(doc.querySelectorAll("img")).filter((i) => !i.getAttribute("alt")).length;
+      if (missingAlt > 0) {
+        errors.push(`${missingAlt} وێنە بێی alt attribute هەنە.`);
+        fixes.push("بۆ هەر وێنەیەکێ alt attribute بنڤیسە.");
+      }
+      if (!htmlText.trim()) {
+        errors.push("کۆدێ HTML بەتاڵە.");
+      }
+      if (!fixes.length) {
+        fixes.push("کۆدێ HTML ژ لایێ پشکنینێن گشتی یێن پێکهاتەیێ ڤە ب شێوازەکێ باش دیارە.");
+      }
+
+      document.getElementById("statErrors").textContent = errors.length;
+
+      const errBox = document.getElementById("errorsList");
+      errBox.innerHTML = "";
+      if (!errors.length) {
+        errBox.innerHTML = '<div class="item-row">هیچ هەڵەیەکا گشتی د پێکهاتەیا HTML دا نەهاتە دیتن.</div>';
+      } else {
+        errors.forEach((e) => {
+          const d = document.createElement("div");
+          d.className = "item-row";
+          d.textContent = `• ${e}`;
+          errBox.appendChild(d);
+        });
+      }
+
+      const fixBox = document.getElementById("fixesList");
+      fixBox.innerHTML = "";
+      fixes.forEach((f) => {
+        const d = document.createElement("div");
+        d.className = "item-row";
+        d.textContent = `• ${f}`;
+        fixBox.appendChild(d);
+      });
     }
 
     function renderBucket() {
@@ -1215,6 +1423,10 @@
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, "text/html");
 
+      renderAdminPaths(sourceUrl);
+      renderNetInfo(htmlText, doc, sourceUrl);
+      renderErrorsAndFixes(htmlText, doc);
+
       const aLinks = Array.from(doc.querySelectorAll("a[href]"))
         .map((el) => el.getAttribute("href").trim())
         .filter(Boolean);
@@ -1274,13 +1486,6 @@
       };
 
       document.getElementById("statUrls").textContent = allUrlsCombined.length;
-      document.getElementById("statCommentsForms").textContent = `${comments.length} / ${forms.length}`;
-
-      const visibleText = (doc.body?.innerText || "").replace(/\s+/g, " ").trim();
-      const wordCount = visibleText ? visibleText.split(" ").length : 0;
-      const lineCount = htmlText ? htmlText.split("\n").length : 0;
-      document.getElementById("statWordsLines").textContent = `${wordCount} / ${lineCount}`;
-
       renderBucket();
       classifyFiles100([...extScripts, ...cssLinks, ...imgSrcs, ...mediaSrcs, ...rawUrls, ...resolvedALinks]);
 
@@ -1490,7 +1695,7 @@
       });
     }
 
-    async function fetchWithTimeout(url, timeoutMs = 8500) {
+    async function fetchWithTimeout(url, timeoutMs = 6000) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
@@ -1504,7 +1709,8 @@
       }
     }
 
-    async function fetchSiteHtml(targetUrl) {
+    // Turbo Race: هەمی endpoints پێکڤە دڕاکێشیت و یێ ئێکەم کو زووتر وەڵام بدەت دگریت
+    async function fetchSiteHtmlTurbo(targetUrl) {
       const endpoints = [
         `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
         `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
@@ -1512,16 +1718,23 @@
         `https://thingproxy.freeboard.io/fetch/${targetUrl}`
       ];
 
-      for (const ep of endpoints) {
-        try {
-          return await fetchWithTimeout(ep, 8500);
-        } catch (_) {}
+      const attempts = endpoints.map((ep) =>
+        fetchWithTimeout(ep, 6500).then((txt) => {
+          if (!txt || txt.trim().length < 20) throw new Error("Short");
+          return txt;
+        })
+      );
+
+      try {
+        return await Promise.any(attempts);
+      } catch {
+        throw new Error("وێبسایت ب رێکا Proxy/CORS ڕێک نەدا یان پەیوەندی سست بوو.");
       }
-      throw new Error("وێبسایت ب رێکا Proxy/CORS ڕێک نەدا یان پەیوەندی سست بوو.");
     }
 
     scanBtn.addEventListener("click", async () => {
       const target = normalizeUrl(urlInput.value);
+      renderAdminPaths(target);
       if (!target) {
         setMsg("هیڤیە لینکەکێ بنڤیسە!", "err");
         return;
@@ -1529,21 +1742,21 @@
 
       urlInput.value = target;
       scanBtn.disabled = true;
-      scanBtn.textContent = "⚡ Measuring...";
-      setMsg("خەریکە خێرایا وەڵامدانەوەیێ دپێڤیت و کۆدی شیکەر دکەت...", "warn");
+      scanBtn.textContent = "⚡ Turbo...";
+      setMsg("Turbo Race چالاک بوو — خەریکە ب زووترین دەم پشکنینێ دکەت...", "warn");
 
       const t0 = performance.now();
       try {
-        const html = await fetchSiteHtml(target);
+        const html = await fetchSiteHtmlTurbo(target);
         const elapsed = Math.round(performance.now() - t0);
         htmlBox.value = html;
         runFullAnalysis(html, target, true, elapsed);
-        setMsg(`✅ پشکنین ب ${elapsed}ms تمام بوو و د Y7 Lab دا سەیڤ بوو!`, "ok");
+        setMsg(`✅ پشکنینا Turbo ب ${elapsed}ms تمام بوو و د Y7 Lab دا سەیڤ بوو!`, "ok");
       } catch (err) {
         setMsg(`⚠️ ${err.message} — بشێی کۆدێ HTML ل تابێ HTML & Finder دانی و Analyze & Save بگری.`, "warn");
       } finally {
         scanBtn.disabled = false;
-        scanBtn.textContent = "⚡ Scan & Measure";
+        scanBtn.textContent = "⚡ Turbo Scan";
       }
     });
 
@@ -1568,10 +1781,10 @@
       let okCount = 0;
       for (let i = 0; i < lines.length; i++) {
         const u = lines[i];
-        logEl.textContent = `(${i + 1}/${lines.length}) Scanning ${u}...`;
+        logEl.textContent = `(${i + 1}/${lines.length}) Turbo Scanning ${u}...`;
         try {
           const t0 = performance.now();
-          const html = await fetchSiteHtml(u);
+          const html = await fetchSiteHtmlTurbo(u);
           const ms = Math.round(performance.now() - t0);
           htmlBox.value = html;
           urlInput.value = u;
@@ -1628,9 +1841,14 @@
       copyText(list.join("\n"), `${list.length} ئایتم کۆپی بوون!`);
     });
 
+    document.getElementById("copyReportBtn").addEventListener("click", () => {
+      if (!currentReport) return;
+      copyText(JSON.stringify(currentReport, null, 2), "راپۆرت کۆپی بوو!");
+    });
+
     async function fetchTextSafe(url) {
       try {
-        return await fetchWithTimeout(url, 6000);
+        return await fetchWithTimeout(url, 5500);
       } catch (_) {}
 
       const proxies = [
@@ -1638,12 +1856,11 @@
         `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
       ];
 
-      for (const p of proxies) {
-        try {
-          return await fetchWithTimeout(p, 6500);
-        } catch (_) {}
+      try {
+        return await Promise.any(proxies.map((p) => fetchWithTimeout(p, 6000)));
+      } catch {
+        return null;
       }
-      return null;
     }
 
     function safeFileName(rawUrl, index, fallbackExt) {
@@ -1696,7 +1913,7 @@
         }
 
         const manifest = [
-          "=== Y7 LAB TITANIUM ZIP BUNDLE ===",
+          "=== Y7 LAB TITANIUM v8 ZIP BUNDLE ===",
           `Target: ${urlInput.value || "Manual HTML"}`,
           `Date: ${new Date().toISOString()}`,
           "",
@@ -1713,7 +1930,7 @@
         const dlUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = dlUrl;
-        a.download = "y7-titanium-bundle.zip";
+        a.download = "y7-titanium-v8-bundle.zip";
         a.click();
         URL.revokeObjectURL(dlUrl);
 
@@ -1760,7 +1977,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "y7-titanium-export.html";
+      a.download = "y7-titanium-v8-export.html";
       a.click();
       URL.revokeObjectURL(url);
       showToast("فایلێ HTML هاتە داگرتن!");
@@ -1775,7 +1992,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "y7-titanium-report.json";
+      a.download = "y7-titanium-v8-report.json";
       a.click();
       URL.revokeObjectURL(url);
       showToast("راپۆرتا JSON هاتە داگرتن!");
